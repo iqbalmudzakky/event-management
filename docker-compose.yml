@@ -1,0 +1,18 @@
+# version: "3.8"
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_event_management
+    restart: always
+    environment:
+      MYSQL_DATABASE: event_management
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: event_user
+      MYSQL_PASSWORD: event_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
